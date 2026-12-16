@@ -1,0 +1,168 @@
+
+@import "@fontsource/vazirmatn/400.css";
+@import "@fontsource/vazirmatn/700.css";
+
+@font-face {
+    font-family: "Astral Persian";
+    src: url("@fontsource/vazirmatn/files/vazirmatn-arabic-400-normal.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    unicode-range: U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF;
+}
+
+body, button, input, select, textarea {
+    font-family: "Astral Persian", "Courier New", monospace !important;
+}
+
+html:lang(fa) button {
+    font-size: 12px;
+    letter-spacing: 0;
+    line-height: 1.7;
+}
+
+html:lang(fa) p {
+    line-height: 1.9;
+    letter-spacing: 0;
+}
+
+html:lang(fa) aside button {
+    font-size: 12px;
+    white-space: normal;
+    overflow-wrap: normal;
+}
+
+pre {
+    white-space: pre-wrap;
+    direction: ltr;
+}
+
+canvas, svg, code {
+    direction: ltr;
+}
+
+/* ASTRAL OS V4.1 LANGUAGE PATCH */
+
+[data-language="fa"] aside button,
+[data-language="fa"] .intro,
+[data-language="fa"] .hint,
+[data-language="fa"] .bar,
+[data-language="fa"] .content,
+[data-language="fa"] .media-switch,
+[data-language="fa"] .mc-panel h3,
+[lang="fa"] {
+    font-family: "Vazirmatn", Tahoma, sans-serif;
+    letter-spacing: 0;
+    word-spacing: normal;
+}
+
+[data-language="fa"] aside button {
+    font-size: 11px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+[data-language="fa"] .intro p,
+[data-language="fa"] .intro h1,
+[data-language="fa"] .hint {
+    direction: rtl;
+    text-align: right;
+}
+
+[data-language="fa"] .intro h1 {
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+[data-language="fa"] aside button i {
+    font-family: monospace;
+    font-size: 23px;
+    display: block;
+}
+
+.bios {
+    direction: ltr !important;
+    text-align: left !important;
+    font-family: monospace !important;
+    white-space: pre-wrap !important;
+    line-height: 2 !important;
+    color: #9af5d4;
+}
+
+.mc-actions {
+    position: relative;
+    z-index: 20;
+    pointer-events: auto !important;
+    flex-shrink: 0;
+}
+
+.mc-actions button {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    touch-action: manipulation;
+}
+
+.mc-drag {
+    flex: 1;
+    min-width: 0;
+    cursor: move;
+    touch-action: none;
+    user-select: none;
+}
+
+main::before,
+main::after {
+    pointer-events: none !important;
+}
+
+/* ASTRAL NASA V4.2 */
+
+.nasa-status {
+    padding: 8px;
+    margin: 8px 0;
+    border: 1px solid currentColor;
+    background: rgba(0, 0, 0, .35);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.nasa-online {
+    color: #8dffd0;
+}
+
+.nasa-cached,
+.nasa-archive {
+    color: #ffd08a;
+}
+
+.nasa-offline {
+    color: #ff8989;
+}
+
+.nasa-loading {
+    color: #91b9d8;
+}
+
+html[lang="fa"] .nasa-status,
+html[lang="fa"] .mc-tools button,
+html[lang="fa"] .mc-panel button,
+html[lang="fa"] .mc-panel h3,
+html[lang="fa"] .mc-panel p {
+    font-family: "Vazirmatn", Tahoma, sans-serif;
+    letter-spacing: 0;
+    line-height: 1.8;
+}
+
+html[lang="fa"] .mc-panel h3 {
+    font-size: 13px;
+}
+
+html[lang="fa"] .mc-tools button {
+    font-size: 12px;
+}
+
+.mc-apod img {
+    width: 100%;
+    max-height: 260px;
+    object-fit: contain;
+    background: #080d15;
+}

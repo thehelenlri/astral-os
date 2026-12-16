@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASTRAL ARCADE / 1986</title>
+<link rel="stylesheet" href="./arcade.css">
+</head>
+<body>
+<header>
+<a href="/">✳ ASTRAL / OS</a>
+<span>ENTERTAINMENT TERMINAL / 1986</span>
+<button id="language">FA</button>
+<button id="sound">♫ OFF</button>
+</header>
+
+<main>
+<section id="menu">
+<div class="hero">
+<div class="eyebrow">◉ SYSTEM ONLINE / SECTOR 07</div>
+<h1>ASTRAL<br>ARCADE<span>_</span></h1>
+<p id="subtitle">SEVEN MISSIONS. ONE UNIVERSE.</p>
+<div class="planet"></div>
+</div>
+<div id="catalog"></div>
+</section>
+
+<section id="game" hidden>
+<div class="titlebar">
+<strong id="gameTitle"></strong>
+<button id="back">×</button>
+</div>
+<div class="hud" id="hud"></div>
+<div class="screen">
+<canvas id="canvas" width="800" height="450"></canvas>
+<div id="overlay">
+<h2 id="message"></h2>
+<p id="instructions"></p>
+<button id="start">▶ START</button>
+</div>
+</div>
+<div class="controls">
+<button data-key="ArrowLeft">◀</button>
+<button data-key="ArrowUp">▲</button>
+<button data-key="ArrowDown">▼</button>
+<button data-key="ArrowRight">▶</button>
+<button data-key="Space">ACTION</button>
+<button id="pause">Ⅱ</button>
+<button id="restart">↻</button>
+<button id="fullscreen">⛶</button>
+</div>
+</section>
+</main>
+
+<footer>
+<a id="home" href="/">⌂ OBSERVATORY</a>
+<span>ASTRAL ARCADE V5.0</span>
+<span id="clock"></span>
+</footer>
+<script src="./arcade.js"></script>
+</body>
+</html>

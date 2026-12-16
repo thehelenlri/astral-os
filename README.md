@@ -1,0 +1,2 @@
+# ASTRAL OS
+React + TypeScript + Three.js + Vite. Run `npm install`, then `npm run dev`. Build with `npm run build`. Requires WebGL. NASA image search uses the public NASA Images API and needs internet. Other data and simulations are illustrative; star positions, signals and orbits are not scientific measurements. Persian toggle translates navigation and selected text, not all technical content. No backend required.

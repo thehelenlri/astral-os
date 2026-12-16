@@ -1,0 +1,179 @@
+*{box-sizing:border-box}body{background:#090b10;color:#e5e3d6;font:13px 'Courier New',monospace}button,input{font:inherit}button{background:#161c26;color:#b9e8d8;border:1px solid #71817e;padding:8px;cursor:pointer}button:hover{background:#334c54;color:white}header,footer{height:48px;display:flex;align-items:center;gap:12px;padding:8px 18px;background:#101319;border-bottom:1px solid #68716f;position:relative;z-index:5}header b{font-size:20px;color:#a8e7cb}header span{flex:1;color:#8b969a}footer{position:absolute;bottom:0;width:100%;overflow:auto;border-top:1px solid #68716f}.status{margin-left:auto;white-space:nowrap;color:#8ad9b6}.room,.desktop{height:calc(100dvh - 96px);position:relative;overflow:hidden}.scene{width:100%;height:100%;min-height:220px}.scene canvas{display:block;cursor:crosshair}.intro{position:absolute;left:5%;top:7%;pointer-events:none;text-shadow:2px 2px #111}.intro button{pointer-events:auto;background:#d6a36a;color:#161616;font-weight:bold}.intro h1{font-size:clamp(25px,4vw,60px);line-height:.98;margin:12px 0;letter-spacing:-3px}.intro small,.hint{color:#e4b77e}.hint{position:absolute;bottom:18px;left:5%;font-size:11px}.desktop{background:radial-gradient(ellipse at center,#252947,#090b13 70%)}.desktop:after,.room:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#0002 0px,#0002 1px,transparent 2px,transparent 4px);z-index:9999999999999}.watermark{position:absolute;top:32%;left:40%;font-size:48px;text-align:center;color:#51566b;pointer-events:none}.watermark small{font-size:12px}aside{display:grid;grid-template-columns:repeat(2,90px);gap:8px;padding:14px;width:max-content}aside button{border:0;background:transparent;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:5px}aside i{font-style:normal;font-size:27px;color:#e9bc72}.window{position:absolute;width:min(580px,calc(100vw - 45px));background:#111822;border:3px double #b8c5c6;box-shadow:7px 7px 0 #0009;max-height:75%;overflow:auto}.bar{display:flex;align-items:center;background:#2426a1;color:#f2f1e4;padding:5px 8px;cursor:move;touch-action:none;position:sticky;top:0;z-index:2}.bar span{flex:1}.bar button{padding:2px 9px;margin-left:4px;background:#11165c}.content{padding:12px;min-height:120px}.content .scene{height:270px}.content p{line-height:1.6}.content input:not([type=range]){background:#080c13;border:1px solid #71817e;color:#a9ebd2;padding:8px;max-width:60%}.content a{color:#9fe0c8}.planetrow{display:flex;align-items:center;gap:10px;padding:7px;border-bottom:1px solid #39424b;cursor:pointer}.planetrow span{width:90px}.terminal{color:#a3f5b5}.terminal pre{white-space:pre-wrap;min-height:180px}.bios{padding:40px;color:#8af5b3;white-space:pre-line}.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.photos img{width:100%;height:85px;object-fit:cover}.photos a{font-size:10px}.wave{height:130px;display:flex;align-items:center;gap:3px}.wave i{background:#80f5b7;flex:1}.game,.sky{height:250px;position:relative;background:#050914;overflow:hidden}.game button,.sky button{position:absolute;background:transparent;border:0;color:#e5c985;padding:0}.game button{font-size:32px}.scope{border-radius:50%;border:10px solid #252b35}.sky button:hover{color:white;transform:scale(1.5)}@media(max-width:600px){header span{display:none}header{gap:5px;padding:5px}header b{font-size:14px;flex:1}.window{left:10px!important;top:35px!important}.intro{top:3%}.intro h1{letter-spacing:-1px}.watermark{left:30%;font-size:30px}}
+
+/* ASTRAL WINDOW MANAGER V2 */
+
+body {
+  margin: 0;
+  overflow: hidden;
+}
+
+.desktop {
+  isolation: isolate;
+}
+
+.desktop::after {
+  pointer-events: none !important;
+  z-index: 4 !important;
+}
+
+.window {
+  display: flex;
+  flex-direction: column;
+  width: min(580px, calc(100vw - 24px));
+  max-height: 85% !important;
+  overflow: hidden !important;
+}
+
+.window:has(.space-media) {
+  width: min(580px, calc(100vw - 24px));
+}
+
+.window .bar {
+  position: relative;
+  flex-shrink: 0;
+  z-index: 20;
+  min-height: 32px;
+}
+
+.bar button {
+  position: relative;
+  pointer-events: auto !important;
+  min-width: 28px;
+  min-height: 23px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.bar button:last-child:hover {
+  background: #ad3535;
+  color: white;
+}
+
+.window .space-media,
+.window .content {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.window .media-switch {
+  flex-shrink: 0;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #53665e #10151b;
+}
+
+header, footer {
+  z-index: 100;
+}
+
+aside {
+  position: relative;
+  z-index: 5;
+}
+
+
+/* ASTRAL DEEP SPACE DESKTOP */
+
+.desktop {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5,8,14,.98),
+      rgba(5,8,14,.55) 40%,
+      rgba(5,8,14,.35)
+    ),
+    url('/media/space.jpg') center / cover no-repeat,
+    #090c15;
+}
+
+.desktop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(#a0d4c30a 1px, transparent 1px),
+    linear-gradient(90deg, #a0d4c30a 1px, transparent 1px);
+  background-size: 45px 45px;
+}
+
+.watermark {
+  display: none;
+}
+
+aside {
+  background: #080c12b8;
+  border-right: 1px solid #71817e44;
+  height: 100%;
+  align-content: start;
+}
+
+aside button:hover {
+  background: #a9e5d115;
+  outline: 1px solid #a9e5d155;
+}
+
+
+/* WINDOW MANAGER V3 */
+
+.window .bar {
+  display: flex;
+  align-items: center;
+  padding: 3px 5px;
+  min-height: 34px;
+  cursor: default;
+  touch-action: auto;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.drag-handle {
+  flex: 1;
+  min-width: 0;
+  padding: 6px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.drag-handle:active {
+  cursor: grabbing;
+}
+
+.window-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  cursor: default;
+  touch-action: manipulation;
+  pointer-events: auto;
+}
+
+.window-actions button {
+  width: 29px;
+  height: 25px;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.window-actions .close-window:hover {
+  background: #c93434;
+  color: #fff;
+}
+
+.window.maximized {
+  left: 0 !important;
+  top: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+}
+
+.window.maximized .media-viewport {
+  max-height: 60vh;
+}
+

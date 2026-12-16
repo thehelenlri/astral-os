@@ -1,0 +1,392 @@
+
+/* ASTRAL MOTION V8.0 */
+
+.astral-motion {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: #02050a;
+}
+
+.astral-motion-image {
+    transform-origin: center;
+    will-change: transform;
+    animation-duration: 3s;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+    animation-direction: alternate;
+}
+
+.astral-motion-image.motion-0 {
+    animation-name: astral-flight;
+}
+
+.astral-motion-image.motion-1 {
+    animation-name: astral-drift;
+}
+
+.astral-motion-image.motion-2 {
+    animation-name: astral-orbit;
+}
+
+.astral-motion-image.motion-3 {
+    animation-name: astral-depth;
+}
+
+@keyframes astral-flight {
+    from {
+        transform: scale(1.02);
+    }
+    to {
+        transform: scale(1.13);
+    }
+}
+
+@keyframes astral-drift {
+    from {
+        transform: scale(1.10) translateX(-2%);
+    }
+    to {
+        transform: scale(1.14) translateX(2%);
+    }
+}
+
+@keyframes astral-orbit {
+    from {
+        transform: scale(1.08) rotate(-0.7deg);
+    }
+    to {
+        transform: scale(1.13) rotate(0.7deg);
+    }
+}
+
+@keyframes astral-depth {
+    from {
+        transform: scale(1.04) translateY(1%);
+    }
+    to {
+        transform: scale(1.14) translateY(-1%);
+    }
+}
+
+.astral-motion-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+        ellipse at 65% 35%,
+        rgba(110, 160, 255, .09),
+        transparent 65%
+    );
+    mix-blend-mode: screen;
+    animation: astral-glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes astral-glow {
+    from { opacity: .15; }
+    to { opacity: .65; }
+}
+
+.astral-motion-stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: .2;
+    background-image:
+        radial-gradient(1px 1px at 12% 25%, white, transparent),
+        radial-gradient(1px 1px at 38% 65%, white, transparent),
+        radial-gradient(1px 1px at 72% 19%, white, transparent),
+        radial-gradient(1px 1px at 85% 72%, white, transparent),
+        radial-gradient(1px 1px at 55% 40%, white, transparent);
+    animation: astral-stars 3s ease-in-out infinite alternate;
+}
+
+@keyframes astral-stars {
+    from {
+        opacity: .1;
+        transform: scale(1);
+    }
+    to {
+        opacity: .4;
+        transform: scale(1.08);
+    }
+}
+
+.astral-motion-label {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    z-index: 8;
+    padding: 5px 8px;
+    background: rgba(3, 10, 15, .85);
+    border: 1px solid #6bbaab;
+    color: #a4e8d5;
+    font-size: 10px;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .astral-motion-image,
+    .astral-motion-glow,
+    .astral-motion-stars {
+        animation: none !important;
+    }
+}
+
+
+/* ASTRAL MOTION V8.1 - DEEP SPACE */
+
+.astral-motion .astral-motion-image {
+    animation-duration: 3s;
+    animation-direction: normal;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    transform-origin: center;
+    backface-visibility: hidden;
+}
+
+.astral-motion[data-motion-topic="solar"] img {
+    animation-name: astral-solar-orbit;
+}
+
+.astral-motion[data-motion-topic="black"] img {
+    animation-name: astral-black-hole;
+}
+
+.astral-motion[data-motion-topic="galaxy"] img {
+    animation-name: astral-galaxy-spin;
+}
+
+.astral-motion[data-motion-topic="scope"] img {
+    animation-name: astral-nebula-flight;
+}
+
+.astral-motion[data-motion-topic="stars"] img {
+    animation-name: astral-star-flight;
+}
+
+.astral-motion[data-motion-topic="gravity"] img {
+    animation-name: astral-gravity-wave;
+}
+
+.astral-motion[data-motion-topic="history"] img {
+    animation-name: astral-mission-camera;
+}
+
+.astral-motion[data-motion-topic="archive"] img {
+    animation-name: astral-space-drift;
+}
+
+.astral-motion[data-motion-topic="scale"] img {
+    animation-name: astral-scale-flight;
+}
+
+/* SOLAR SYSTEM */
+
+@keyframes astral-solar-orbit {
+    0%,100% {
+        transform: scale(1.09) translateX(-1%);
+    }
+    25% {
+        transform: scale(1.12) translateY(-1%);
+    }
+    50% {
+        transform: scale(1.09) translateX(1%);
+    }
+    75% {
+        transform: scale(1.06) translateY(1%);
+    }
+}
+
+/* BLACK HOLE */
+
+@keyframes astral-black-hole {
+    0%,100% {
+        transform: scale(1.07) rotate(-1deg);
+        filter: brightness(1);
+    }
+    50% {
+        transform: scale(1.16) rotate(1deg);
+        filter: brightness(1.08) contrast(1.05);
+    }
+}
+
+/* GALAXY */
+
+@keyframes astral-galaxy-spin {
+    0%,100% {
+        transform: scale(1.06) rotate(-.8deg);
+    }
+    50% {
+        transform: scale(1.14) rotate(.8deg);
+    }
+}
+
+/* NEBULA */
+
+@keyframes astral-nebula-flight {
+    0%,100% {
+        transform: scale(1.04) translate(-1%,1%);
+    }
+    50% {
+        transform: scale(1.15) translate(1%,-1%);
+    }
+}
+
+/* STAR FIELD */
+
+@keyframes astral-star-flight {
+    0%,100% {
+        transform: scale(1.03);
+    }
+    50% {
+        transform: scale(1.14);
+    }
+}
+
+/* GRAVITY */
+
+@keyframes astral-gravity-wave {
+    0%,100% {
+        transform: scale(1.07) rotate(-.5deg);
+    }
+    50% {
+        transform: scale(1.12) rotate(.5deg);
+    }
+}
+
+/* SPACE MISSIONS */
+
+@keyframes astral-mission-camera {
+    0%,100% {
+        transform: scale(1.08) translateX(-1.5%);
+    }
+    50% {
+        transform: scale(1.12) translateX(1.5%);
+    }
+}
+
+/* NASA ARCHIVE */
+
+@keyframes astral-space-drift {
+    0%,100% {
+        transform: scale(1.06) translateY(1%);
+    }
+    50% {
+        transform: scale(1.12) translateY(-1%);
+    }
+}
+
+/* PLANET SCALE */
+
+@keyframes astral-scale-flight {
+    0%,100% {
+        transform: scale(1.01);
+    }
+    50% {
+        transform: scale(1.10);
+    }
+}
+
+/* GALACTIC LIGHT */
+
+.astral-motion[data-motion-topic="galaxy"]
+.astral-motion-glow {
+    background: radial-gradient(
+        ellipse at center,
+        rgba(165,195,255,.15),
+        transparent 60%
+    );
+}
+
+/* NEBULA CLOUD LIGHT */
+
+.astral-motion[data-motion-topic="scope"]
+.astral-motion-glow {
+    background:
+        radial-gradient(
+            ellipse at 30% 65%,
+            rgba(185,100,255,.12),
+            transparent 60%
+        ),
+        radial-gradient(
+            ellipse at 75% 30%,
+            rgba(255,155,90,.10),
+            transparent 55%
+        );
+}
+
+/* SOLAR LIGHT */
+
+.astral-motion[data-motion-topic="solar"]
+.astral-motion-glow {
+    background: radial-gradient(
+        ellipse at 85% 20%,
+        rgba(255,205,120,.16),
+        transparent 60%
+    );
+}
+
+/* BLACK HOLE GLOW */
+
+.astral-motion[data-motion-topic="black"]
+.astral-motion-glow {
+    background: radial-gradient(
+        ellipse at center,
+        transparent 15%,
+        rgba(255,145,65,.12) 35%,
+        transparent 65%
+    );
+}
+
+/* DEEP SPACE PARTICLES */
+
+.astral-motion .astral-motion-stars {
+    background-size: 190px 160px;
+    animation: astral-particles 3s ease-in-out infinite;
+    opacity: .16;
+}
+
+@keyframes astral-particles {
+    0%,100% {
+        transform: scale(1);
+        opacity: .12;
+    }
+    50% {
+        transform: scale(1.12);
+        opacity: .28;
+    }
+}
+
+/* SOFT CINEMATIC VIGNETTE */
+
+.astral-motion::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    box-shadow: inset 0 0 55px rgba(0,0,0,.32);
+    z-index: 2;
+}
+
+.astral-motion .astral-motion-label {
+    font-size: 10px;
+    letter-spacing: .5px;
+    backdrop-filter: blur(5px);
+    border-color: #79b9ad;
+    color: #b7eee0;
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .astral-motion img,
+    .astral-motion .astral-motion-glow,
+    .astral-motion .astral-motion-stars {
+        animation: none !important;
+        transform: none !important;
+        filter: none !important;
+    }
+}
+
+/* END ASTRAL MOTION V8.1 */
